@@ -6,8 +6,8 @@
 
 ## 安装
 
-1. 准备 Minecraft **26.1.2 或 26.2**、Fabric Loader **0.19.3 或更新的兼容版本**、对应版本的 Fabric API 和 Java 25。
-2. 从 [Releases](../../releases) 下载与你的游戏版本对应的模组，放进对应游戏实例的 `mods` 文件夹。两个版本不可互换。
+1. 准备 Minecraft **26.2**、Fabric Loader **0.19.3 或更新的兼容版本**、对应版本的 Fabric API 和 Java 25。
+2. 从 [Releases](../../releases) 下载 Minecraft 26.2 对应的模组，放进游戏实例的 `mods` 文件夹。
 3. 重启游戏。**不需要安装 Skyblocker**：坐标描边、文字和瞄准区域由模组独立渲染。
 
 如果原来的 Skyblocker ICE 航点仍在显示，建议在 Skyblocker 里关闭这些航点，避免原有光柱与本模组描边重叠。模组不会自动修改 Skyblocker 的航点文件。
@@ -90,7 +90,7 @@ HUD 在金矿、深矿、矮人矿井、宝石洞窟和矿井竖井显示，物�
 .\gradlew.bat build -x test testMiningProfit testIceModel testIceUnion testIceAngleMath testIceAngleCache testIceWaypoints testIceLocation testIceWorldIdentity
 ```
 
-macOS / Linux 使用 `./gradlew`。主分支构建 26.1.2 版本；构建 26.2 版本请先切换到 [mc-26.2 分支](../../tree/mc-26.2)。构建产物位于 `build/libs/`。首次构建需要下载 Gradle 和依赖。
+macOS / Linux 使用 `./gradlew`。使用 [mc-26.2 分支](../../tree/mc-26.2)构建 Minecraft 26.2 版本。构建产物位于 `build/libs/`。首次构建需要下载 Gradle 和依赖。
 
 ## 许可与致谢
 
