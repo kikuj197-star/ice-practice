@@ -35,6 +35,14 @@ public final class MiningProfitTest {
         if(!screenshot.equals(Map.of("Enchanted Glacite",28L,"Glacite",-46L,"Enchanted Hard Stone",1L,"Hard Stone",-174L)))throw new AssertionError("Screenshot sack conversion incorrect: "+screenshot);
         var metals=MiningProfitCompression.conversionDeltas(Map.of("Iron Ingot",200L,"Enchanted Iron Ingot",1L,"Redstone Dust",250L,"Enchanted Redstone Dust",1L),Map.of("Iron Ingot",160L,"Redstone Dust",160L));
         if(!metals.equals(Map.of("Iron Ingot",40L,"Enchanted Iron Ingot",1L,"Redstone Dust",90L,"Enchanted Redstone Dust",1L)))throw new AssertionError("Iron/redstone conversion incorrect: "+metals);
+        var copper=MiningProfitCompression.conversionDeltas(Map.of("Copper Ingot",500L,"Enchanted Copper Ingot",4L),Map.of("Copper Ingot",480L));
+        if(!copper.equals(Map.of("Copper Ingot",20L,"Enchanted Copper Ingot",4L)))throw new AssertionError("Copper compression or Compact drop incorrect: "+copper);
+        var copperBlock=MiningProfitCompression.conversionDeltas(Map.of("Enchanted Copper Ingot",200L,"Enchanted Copper Block",1L),Map.of("Enchanted Copper Ingot",160L));
+        if(!copperBlock.equals(Map.of("Enchanted Copper Ingot",40L,"Enchanted Copper Block",1L)))throw new AssertionError("Copper block compression incorrect: "+copperBlock);
+        var copperDirect=MiningProfitCompression.conversionDeltas(Map.of("Copper Ingot",25700L,"Enchanted Copper Block",1L),Map.of("Copper Ingot",25600L));
+        if(!copperDirect.equals(Map.of("Copper Ingot",100L,"Enchanted Copper Block",1L)))throw new AssertionError("Copper chained compression incorrect: "+copperDirect);
+        var copperCompact=MiningProfitCompression.conversionDeltas(Map.of("Enchanted Copper Ingot",1L),Map.of());
+        if(!copperCompact.equals(Map.of("Enchanted Copper Ingot",1L)))throw new AssertionError("Direct copper Compact drop lost: "+copperCompact);
         var file=java.nio.file.Files.createTempFile("profit-gems-", ".json");
         try {
             java.nio.file.Files.writeString(file,"{\"accounts\":{\"test\":{\"timeNanos\":42,\"items\":{\"\\uE051 Flawed Peridot Gemstone\":20,\"Flawed Peridot Gemstone\":3}}}}");
